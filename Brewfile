@@ -57,6 +57,7 @@ cask "monitorcontrol"
 cask "openlogi"
 cask "jurplel/tap/instant-space-switcher"
 cask "zen"
+cask "iina"
 
 # Fonts
 cask "font-jetbrains-mono-nerd-font"
