@@ -7,17 +7,22 @@ vim.cmd [[
 ]]
 
 -- Sync clipboard between OS and Neovim.
-vim.g.clipboard = {
-    name = 'OSC 52',
-    copy = {
-        ['+'] = require('vim.ui.clipboard.osc52').copy('+'),
-        ['*'] = require('vim.ui.clipboard.osc52').copy('*'),
-    },
-    paste = {
-        ['+'] = require('vim.ui.clipboard.osc52').paste('+'),
-        ['*'] = require('vim.ui.clipboard.osc52').paste('*'),
-    },
-}
+-- Locally nvim uses pbcopy/pbpaste on its own (Rex doesn't answer OSC 52
+-- paste requests, so reading the clipboard over OSC 52 hangs and returns
+-- nothing). OSC 52 is only used over SSH, where pbcopy isn't reachable.
+if vim.env.SSH_TTY then
+    vim.g.clipboard = {
+        name = 'OSC 52',
+        copy = {
+            ['+'] = require('vim.ui.clipboard.osc52').copy('+'),
+            ['*'] = require('vim.ui.clipboard.osc52').copy('*'),
+        },
+        paste = {
+            ['+'] = require('vim.ui.clipboard.osc52').paste('+'),
+            ['*'] = require('vim.ui.clipboard.osc52').paste('*'),
+        },
+    }
+end
 
 vim.opt.clipboard = "unnamedplus"
 vim.schedule(function() vim.o.clipboard = 'unnamedplus' end)
@@ -84,6 +89,63 @@ vim.o.confirm = true
 -- Clear highlights on search when pressing <Esc> in normal mode
 --  See `:help hlsearch`
 vim.keymap.set('n', '<Esc>', '<cmd>nohlsearch<CR>')
+
+-- [[ Zed-like keymaps ]]
+-- Rex forwards Cmd+… to nvim as <D-…> keys (see ~/.config/rex/init.lua).
+local map = vim.keymap.set
+local nx = { 'n', 'x' }
+
+-- Copy / cut / paste with the system clipboard.
+-- With nothing selected, Cmd+C / Cmd+X act on the whole line, like Zed.
+map('x', '<D-c>', '"+y', { desc = 'Copy selection' })
+map('n', '<D-c>', '"+yy', { desc = 'Copy line' })
+map('i', '<D-c>', '<C-o>"+yy', { desc = 'Copy line' })
+map('x', '<D-x>', '"+d', { desc = 'Cut selection' })
+map('n', '<D-x>', '"+dd', { desc = 'Cut line' })
+map('i', '<D-x>', '<C-o>"+dd', { desc = 'Cut line' })
+map(nx, '<D-v>', '"+P', { desc = 'Paste' })
+map('i', '<D-v>', '<C-r><C-o>+', { desc = 'Paste' })
+map('c', '<D-v>', '<C-r>+', { desc = 'Paste' })
+
+-- Cmd+A: select all
+map(nx, '<D-a>', '<Esc>ggVG', { desc = 'Select all' })
+map('i', '<D-a>', '<Esc>ggVG', { desc = 'Select all' })
+
+-- Cmd+Left / Cmd+Right: start (first non-blank) / end of line
+map('n', '<D-Left>', '^', { desc = 'Line start' })
+map('x', '<D-Left>', '^', { desc = 'Line start' })
+map('i', '<D-Left>', '<C-o>^', { desc = 'Line start' })
+map('n', '<D-Right>', '$', { desc = 'Line end' })
+map('x', '<D-Right>', 'g_', { desc = 'Line end' })
+map('i', '<D-Right>', '<End>', { desc = 'Line end' })
+
+-- Cmd+Up / Cmd+Down: start / end of document
+map(nx, '<D-Up>', 'gg', { desc = 'Document start' })
+map('i', '<D-Up>', '<C-Home>', { desc = 'Document start' })
+map(nx, '<D-Down>', 'G', { desc = 'Document end' })
+map('i', '<D-Down>', '<C-End>', { desc = 'Document end' })
+
+-- Cmd+Shift+Left / Cmd+Shift+Right: select to start / end of line
+map('n', '<S-D-Left>', 'v^', { desc = 'Select to line start' })
+map('x', '<S-D-Left>', '^', { desc = 'Select to line start' })
+map('i', '<S-D-Left>', '<Left><C-o>v^', { desc = 'Select to line start' })
+map('n', '<S-D-Right>', 'vg_', { desc = 'Select to line end' })
+map('x', '<S-D-Right>', 'g_', { desc = 'Select to line end' })
+map('i', '<S-D-Right>', '<C-o>vg_', { desc = 'Select to line end' })
+
+-- Option+Left / Option+Right: previous word start / next word end.
+-- Rex may send these as Alt+arrow or as Esc-b / Esc-f, so map both.
+for _, k in ipairs({ '<M-Left>', '<M-b>' }) do
+  map(nx, k, 'b', { desc = 'Previous word start' })
+  map('i', k, '<C-Left>', { desc = 'Previous word start' })
+end
+for _, k in ipairs({ '<M-Right>', '<M-f>' }) do
+  map(nx, k, 'e', { desc = 'Next word end' })
+  map('i', k, '<C-o>e<Right>', { desc = 'Next word end' })
+end
+
+-- r in visual mode: redo
+map('x', 'r', '<Esc><C-r>', { desc = 'Redo' })
 
 
 -- [[ Basic Autocommands ]]
