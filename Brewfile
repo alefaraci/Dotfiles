@@ -28,6 +28,7 @@ brew "imagemagick"
 brew "go"
 brew "node"
 brew "bat"
+brew "yazi"
 
 # Casks
 cask "affinity"
