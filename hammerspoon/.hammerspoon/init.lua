@@ -55,7 +55,8 @@ end
 
 -- Open application at given path, optionally showing an alert with given text
 local function openApp(path, alertText)
-    hs.execute("open '" .. path .. "'")
+    -- Attiva l'app direttamente via NSWorkspace (niente shell + `open`, non blocca Hammerspoon)
+    hs.application.launchOrFocus(path)
     if alertText then
         hs.alert.show(alertText, 0.25)
     end
