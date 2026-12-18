@@ -2,29 +2,48 @@
 # Gestito con stow: ~/.dotfiles/rift/.config/rift  ->  ~/.config/rift
 # Riferimento completo delle opzioni: config di esempio nel repo di rift.
 #
-# Schema tasti (Option = modificatore principale, come AeroSpace/i3):
-#   Alt + H/J/K/L            focus finestra
-#   Alt + Shift + H/J/K/L    sposta finestra
-#   Alt + Ctrl + H/J/K/L     unisci finestra (stack/colonna)
-#   Ctrl + frecce            focus finestra
-#   Hyper + 1..5             vai al workspace (Hyper = Caps Lock via Karabiner)
-#   Alt + Shift + 1..5       sposta finestra nel workspace
-#   Alt + Tab                workspace precedente
-#   Alt + [ / ]              focus display sinistro/destro
-#   Alt + Shift + [ / ]      sposta finestra sul display
-#   Alt + R                  modalità resize (H/J/K/L, Esc per uscire)
-#   Alt + Ctrl + 1..4        layout: traditional / bsp / master_stack / scrolling
-#   Alt + Enter              apri Rex
-#   Ctrl + Alt + Enter       schermo intero
-#   Ctrl + Alt + M           ingrandisci al 90% centrata (toggle), resta nella fila
-#   Ctrl + Alt + Space       overview (mission control di rift)
-#   Ctrl + Alt + N           finestra fluttuante 1120x800 centrata (toggle)
-#   Ctrl + Alt + - / =       riduci / aumenta larghezza finestra
-#   Ctrl + Alt + ← / →       metà schermo sinistra / destra
-#   Ctrl + Alt + D           attiva a sinistra + successiva a destra
-#   Ctrl + Alt + Backspace   ripristina la larghezza precedente (come Rectangle)
-# Evitati di proposito: Alt+frecce (navigazione parole nei campi di testo),
-# Hyper+lettere (Hammerspoon) e Hyper+frecce (Spaces di macOS, vedi macOS.conf).
+# Schema tasti (Hyper = Caps Lock via Karabiner, Cmd = Meta in rift)
+#
+# Focus e fila
+#   Ctrl + frecce                     focus finestra
+#   Ctrl + Alt + ← / →                sposta la finestra nella fila
+#   Alt + Shift + J / K               sposta la finestra su / giù nella colonna
+#   Alt + Ctrl + H/J/K/L  ·  E        unisci con la finestra accanto  ·  separa
+#   Ctrl + Alt + C                    centra la colonna
+#
+# Workspace
+#   Hyper + 1..5                      vai al workspace
+#   Alt + Shift + 1..5                sposta la finestra nel workspace
+#   Hyper + ← / →                     workspace precedente / successivo
+#   Ctrl + Alt + Cmd + ← / →          sposta la finestra nel workspace accanto (e la segue)
+#   Alt + Tab                         ultimo workspace usato
+#
+# Dimensioni (stile Rectangle Pro, scripts/half.py)
+#   Ctrl + Alt + - / =                restringi / allarga
+#   Ctrl + Alt + ↑ / ↓                metà alta / bassa (impila, toggle)
+#   Ctrl + Alt + D                    attiva a sinistra + successiva a destra (toggle)
+#   Ctrl + Alt + M                    90% centrata nella fila (toggle)
+#   Ctrl + Alt + N                    fluttuante 1120x800 centrata (toggle)
+#   Ctrl + Alt + Backspace            ripristina la larghezza precedente
+#   Ctrl + Alt + Enter                schermo intero
+#   Alt + R                           modalità resize (H/J/K/L, = bilancia, Esc esce)
+#
+# Display, layout, varie
+#   Alt + [ / ]                       focus display sinistro / destro
+#   Alt + Shift + [ / ]               sposta la finestra sul display
+#   Alt + Ctrl + 1..4                 layout: traditional / bsp / master_stack / scrolling
+#   Ctrl + Alt + Space                overview (mission control di rift)
+#   Alt + Enter                       apri Rex
+#   Alt + Z                           attiva / disattiva rift sullo spazio corrente
+#
+# Trackpad
+#   4 dita ← / →                      focus sulla colonna accanto
+#   5 dita ← / →                      workspace precedente / successivo
+#   Alt + Ctrl + Q                    salva lo stato ed esci da rift
+#
+# Evitati di proposito: Alt + frecce (navigazione parole nei campi di testo) e
+# Hyper + lettere (Hammerspoon). Hyper + ← / → è di rift: gli Spaces di macOS su quei
+# tasti sono disattivati (vedi macOS.conf).
 #
 # NB: nella config rift gli indici dei workspace sono 0-based (switch_to_workspace = 0
 # è il primo). I nomi "1".."5" fanno sì che menu bar e overview mostrino 1..5.
@@ -35,7 +54,7 @@ animation_duration = 0.2
 animation_fps = 0.0
 animation_easing = "ease_in_out"
 
-# Rift gestisce tutti gli spazi (Alt+Z per disattivarlo sullo spazio corrente)
+# Rift gestisce tutti gli spazi di macOS (Alt+Z per disattivarlo sullo spazio corrente)
 default_disable = false
 
 focus_follows_mouse = false
@@ -67,7 +86,7 @@ new_window_placement = "master"
 
 [settings.layout.scrolling]
 # Larghezza iniziale delle finestre (93% dello schermo); Ctrl+Alt+= arriva fino al 100%
-column_width_ratio = 0.93
+column_width_ratio = 0.8
 preserve_window_sizes = false
 # Una sola finestra nel workspace = occupa tutta la larghezza
 expand_single_column = true
@@ -77,12 +96,13 @@ alignment = "center"
 focus_navigation_style = "niri"
 animate = false
 
+# Swipe orizzontale a 4 dita: focus sulla colonna accanto (come Ctrl + ← / →)
 [settings.layout.scrolling.gestures]
 enabled = false
 invert_horizontal = false
 fingers = 4
 propagate_to_workspace_swipe = false
-workspace_switch_threshold = 0.05
+workspace_switch_threshold = 1.2
 
 [settings.layout.stack]
 stack_offset = 40.0
@@ -131,13 +151,14 @@ vert_placement = "left"
 thickness = 28.0
 spacing = 5.0
 
+# Swipe orizzontale a 5 dita: workspace precedente / successivo
 [settings.gestures]
 enabled = true
 consume_dock_swipe = true
 invert_horizontal_swipe = false
 swipe_vertical_tolerance = 0.4
 skip_empty = true
-fingers = 4
+fingers = 5
 distance_pct = 0.08
 haptics_enabled = false
 
@@ -157,7 +178,7 @@ default_workspace_count = 5
 auto_assign_windows = true
 preserve_focus_per_workspace = true
 restore_windows_to_active_workspace = false
-# Alt+N sul workspace già attivo torna al precedente
+# Hyper+N sul workspace già attivo torna al precedente
 workspace_auto_back_and_forth = true
 switch_back_when_empty = false
 prevent_wrapping = false
@@ -183,6 +204,7 @@ app_rules = [
   { app_name = "Color Picker", floating = true },
   { title_substring = "Picture in Picture", floating = true },
   { title_substring = "Picture-in-Picture", floating = true },
+	{ app_id = "com.apple.MobileSMS", floating = true, focus = false }
 ]
 
 [modifier_combinations]
@@ -190,28 +212,21 @@ Hyper = "Ctrl + Meta + Alt + Shift"
 
 [keys]
 # --- Focus / spostamento -------------------------------------------------
-"Alt + H" = { move_focus = "left" }
-"Alt + J" = { move_focus = "down" }
-"Alt + K" = { move_focus = "up" }
-"Alt + L" = { move_focus = "right" }
 "Ctrl + Left" = { move_focus = "left" }
 "Ctrl + Down" = { move_focus = "down" }
 "Ctrl + Up" = { move_focus = "up" }
 "Ctrl + Right" = { move_focus = "right" }
 
-"Alt + Shift + H" = { move_node = "left" }
 "Alt + Shift + J" = { move_node = "down" }
 "Alt + Shift + K" = { move_node = "up" }
-"Alt + Shift + L" = { move_node = "right" }
+"Ctrl + Alt + Left" = { move_node = "left" }
+"Ctrl + Alt + Right" = { move_node = "right" }
 
 "Alt + Ctrl + H" = { join_window = "left" }
 "Alt + Ctrl + J" = { join_window = "down" }
 "Alt + Ctrl + K" = { join_window = "up" }
 "Alt + Ctrl + L" = { join_window = "right" }
 "Alt + Ctrl + E" = "unjoin_windows"
-"Alt + Comma" = "toggle_stack"
-"Alt + Slash" = "toggle_orientation"
-"Alt + Shift + B" = "balance"
 
 # --- Workspace (Hyper+1 = workspace "1", indice interno 0) -----------------
 "Hyper + 1" = { switch_to_workspace = 0 }
@@ -227,8 +242,12 @@ Hyper = "Ctrl + Meta + Alt + Shift"
 "Alt + Shift + 5" = { move_window_to_workspace = 4 }
 
 "Alt + Tab" = "switch_to_last_workspace"
-"Alt + N" = "next_workspace"
-"Alt + P" = "prev_workspace"
+# Workspace successivo / precedente
+"Hyper + Right" = "next_workspace"
+"Hyper + Left" = "prev_workspace"
+# Sposta la finestra nel workspace accanto e la segue (come Rectangle "Next/Prev Space")
+"Ctrl + Alt + Meta + Left" = { move_window_to_workspace = { workspace = "prev", follow = true } }
+"Ctrl + Alt + Meta + Right" = { move_window_to_workspace = { workspace = "next", follow = true } }
 
 # --- Display (utile sul MacBook con monitor esterno) ----------------------
 "Alt + BracketLeft" = { focus_display = "left" }
@@ -242,26 +261,22 @@ Hyper = "Ctrl + Meta + Alt + Shift"
 "Alt + Ctrl + 3" = { set_workspace_layout = { mode = "master_stack" } }
 "Alt + Ctrl + 4" = { set_workspace_layout = { mode = "scrolling" } }
 
-# scrolling
-"Alt + C" = "center_selection"
+# Centra la colonna (come Center di Rectangle Pro)
+"Ctrl + Alt + C" = "center_selection"
 
 # --- Finestra -------------------------------------------------------------
-"Alt + F" = "toggle_fullscreen"
 "Ctrl + Alt + Enter" = "toggle_fullscreen"
-"Alt + Shift + F" = "toggle_fullscreen_within_gaps"
 # Ingrandisce al 90% e centra restando nella fila (ripremi per tornare indietro)
 "Ctrl + Alt + M" = { exec = ["/bin/sh", "-c", "/usr/bin/python3 \"$HOME/.config/rift/scripts/half.py\" max"] }
-"Alt + Shift + Space" = { toggle_window_floating = { center = true } }
-# Come la regola "Finder" di Rectangle Pro: fluttuante 1120x800 centrata; ripremi per tornare nella fila
-"Ctrl + Alt + N" = { toggle_window_floating = { center = true, size = { w = 1120, h = 800 } } }
-"Ctrl + Alt + Shift + Space" = "toggle_focus_floating"
-"Alt + Equal" = "resize_window_grow"
-"Alt + Minus" = "resize_window_shrink"
+# Come la regola "Finder" di Rectangle Pro: fluttuante 1120x800 centrata; ripremi per
+# tornare nella fila nella stessa colonna di prima (scripts/half.py float)
+"Ctrl + Alt + N" = { exec = ["/bin/sh", "-c", "/usr/bin/python3 \"$HOME/.config/rift/scripts/half.py\" float"] }
 "Ctrl + Alt + Minus" = { resize_window_shrink = "horizontal" }
 "Ctrl + Alt + Equal" = { resize_window_grow = "horizontal" }
-# Metà schermo stile Rectangle (scripts/half.py): 50% + allineata al bordo
-"Ctrl + Alt + Left" = { exec = ["/bin/sh", "-c", "/usr/bin/python3 \"$HOME/.config/rift/scripts/half.py\" left"] }
-"Ctrl + Alt + Right" = { exec = ["/bin/sh", "-c", "/usr/bin/python3 \"$HOME/.config/rift/scripts/half.py\" right"] }
+# Metà alta / bassa come Rectangle Pro (finestre impilate nella stessa colonna, toggle)
+"Ctrl + Alt + Up" = { exec = ["/bin/sh", "-c", "/usr/bin/python3 \"$HOME/.config/rift/scripts/half.py\" top"] }
+"Ctrl + Alt + Down" = { exec = ["/bin/sh", "-c", "/usr/bin/python3 \"$HOME/.config/rift/scripts/half.py\" bottom"] }
+# Ripristina la larghezza di prima di split / max (come Restore di Rectangle Pro)
 "Ctrl + Alt + Backspace" = { exec = ["/bin/sh", "-c", "/usr/bin/python3 \"$HOME/.config/rift/scripts/half.py\" restore"] }
 # Finestra attiva a sinistra + successiva a destra (focus resta sulla prima)
 "Ctrl + Alt + D" = { exec = ["/bin/sh", "-c", "/usr/bin/python3 \"$HOME/.config/rift/scripts/half.py\" split"] }
@@ -269,10 +284,8 @@ Hyper = "Ctrl + Meta + Alt + Shift"
 
 # --- Varie ----------------------------------------------------------------
 "Ctrl + Alt + Space" = "show_mission_control_all"
-"Alt + Ctrl + Shift + M" = "show_mission_control_current"
-"Alt + Z" = "toggle_space_activated"
 "Alt + Enter" = { exec = ["/usr/bin/open", "-a", "Rex"] }
-"Alt + Shift + R" = "reload_config"
+"Alt + Z" = "toggle_space_activated"
 "Alt + Ctrl + Q" = "save_and_exit"
 
 # I binding mode vanno DOPO tutte le [keys]
