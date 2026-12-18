@@ -19,6 +19,7 @@
 #   Ctrl + Alt + F           ingrandisci al 90% centrata (toggle), resta nella fila
 #   Ctrl + Alt + - / =       riduci / aumenta larghezza finestra
 #   Ctrl + Alt + ← / →       metà schermo sinistra / destra
+#   Ctrl + Alt + D           attiva a sinistra + successiva a destra
 #   Ctrl + Alt + Backspace   ripristina la larghezza precedente (come Rectangle)
 # Evitati di proposito: Alt+frecce (navigazione parole nei campi di testo),
 # Hyper+lettere (Hammerspoon) e Hyper+frecce (Spaces di macOS, vedi macOS.conf).
@@ -258,6 +259,8 @@ Hyper = "Ctrl + Meta + Alt + Shift"
 "Ctrl + Alt + Left" = { exec = ["/bin/sh", "-c", "/usr/bin/python3 \"$HOME/.config/rift/scripts/half.py\" left"] }
 "Ctrl + Alt + Right" = { exec = ["/bin/sh", "-c", "/usr/bin/python3 \"$HOME/.config/rift/scripts/half.py\" right"] }
 "Ctrl + Alt + Backspace" = { exec = ["/bin/sh", "-c", "/usr/bin/python3 \"$HOME/.config/rift/scripts/half.py\" restore"] }
+# Finestra attiva a sinistra + successiva a destra (focus resta sulla prima)
+"Ctrl + Alt + D" = { exec = ["/bin/sh", "-c", "/usr/bin/python3 \"$HOME/.config/rift/scripts/half.py\" split"] }
 "Alt + R" = { binding_mode = "resize" }
 
 # --- Varie ----------------------------------------------------------------
