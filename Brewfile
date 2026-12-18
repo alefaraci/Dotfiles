@@ -2,6 +2,7 @@
 
 # Tap
 tap "abue-ammar/tinycast"
+tap "acsandmann/tap"
 
 # Formulae
 brew "eza"
@@ -29,6 +30,7 @@ brew "go"
 brew "node"
 brew "bat"
 brew "yazi"
+brew "acsandmann/tap/rift"
 
 # Casks
 cask "affinity"
