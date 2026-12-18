@@ -7,7 +7,7 @@ sinistro o destro (rispettando i gaps). Chiamato da config.toml (Ctrl+Alt+←/�
 "restore" riporta la finestra alla larghezza che aveva prima del primo left/right
 (come il Restore di Rectangle, Ctrl+Alt+Backspace).
 "max" porta la colonna al 90% e la centra restando nella fila; se è già al 90%
-torna alla larghezza precedente (Ctrl+Alt+F).
+torna alla larghezza precedente (Ctrl+Alt+M).
 "split": finestra attiva a sinistra e la successiva a destra, focus resta sulla
 prima (Ctrl+Alt+D). Ripremendo sulla stessa coppia: entrambe tornano alla
 larghezza originale (toggle).

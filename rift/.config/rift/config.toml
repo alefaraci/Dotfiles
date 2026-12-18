@@ -16,7 +16,9 @@
 #   Alt + Ctrl + 1..4        layout: traditional / bsp / master_stack / scrolling
 #   Alt + Enter              apri Rex
 #   Ctrl + Alt + Enter       schermo intero
-#   Ctrl + Alt + F           ingrandisci al 90% centrata (toggle), resta nella fila
+#   Ctrl + Alt + M           ingrandisci al 90% centrata (toggle), resta nella fila
+#   Ctrl + Alt + Space       overview (mission control di rift)
+#   Ctrl + Alt + N           finestra fluttuante 1120x800 centrata (toggle)
 #   Ctrl + Alt + - / =       riduci / aumenta larghezza finestra
 #   Ctrl + Alt + ← / →       metà schermo sinistra / destra
 #   Ctrl + Alt + D           attiva a sinistra + successiva a destra
@@ -248,9 +250,11 @@ Hyper = "Ctrl + Meta + Alt + Shift"
 "Ctrl + Alt + Enter" = "toggle_fullscreen"
 "Alt + Shift + F" = "toggle_fullscreen_within_gaps"
 # Ingrandisce al 90% e centra restando nella fila (ripremi per tornare indietro)
-"Ctrl + Alt + F" = { exec = ["/bin/sh", "-c", "/usr/bin/python3 \"$HOME/.config/rift/scripts/half.py\" max"] }
+"Ctrl + Alt + M" = { exec = ["/bin/sh", "-c", "/usr/bin/python3 \"$HOME/.config/rift/scripts/half.py\" max"] }
 "Alt + Shift + Space" = { toggle_window_floating = { center = true } }
-"Alt + Ctrl + Space" = "toggle_focus_floating"
+# Come la regola "Finder" di Rectangle Pro: fluttuante 1120x800 centrata; ripremi per tornare nella fila
+"Ctrl + Alt + N" = { toggle_window_floating = { center = true, size = { w = 1120, h = 800 } } }
+"Ctrl + Alt + Shift + Space" = "toggle_focus_floating"
 "Alt + Equal" = "resize_window_grow"
 "Alt + Minus" = "resize_window_shrink"
 "Ctrl + Alt + Minus" = { resize_window_shrink = "horizontal" }
@@ -264,7 +268,7 @@ Hyper = "Ctrl + Meta + Alt + Shift"
 "Alt + R" = { binding_mode = "resize" }
 
 # --- Varie ----------------------------------------------------------------
-"Alt + Ctrl + M" = "show_mission_control_all"
+"Ctrl + Alt + Space" = "show_mission_control_all"
 "Alt + Ctrl + Shift + M" = "show_mission_control_current"
 "Alt + Z" = "toggle_space_activated"
 "Alt + Enter" = { exec = ["/usr/bin/open", "-a", "Rex"] }
