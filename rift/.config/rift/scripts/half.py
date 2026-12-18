@@ -1,11 +1,13 @@
 #!/usr/bin/python3
 """Metà schermo in stile Rectangle per il layout scrolling di rift.
 
-Uso: half.py left|right|restore
+Uso: half.py left|right|max|restore
 Porta la finestra a fuoco al 50% della larghezza utile e la allinea al bordo
 sinistro o destro (rispettando i gaps). Chiamato da config.toml (Ctrl+Alt+←/→).
 "restore" riporta la finestra alla larghezza che aveva prima del primo left/right
 (come il Restore di Rectangle, Ctrl+Alt+Backspace).
+"max" porta la colonna al 90% e la centra restando nella fila; se è già al 90%
+torna alla larghezza precedente (Ctrl+Alt+F).
 
 Un solo resize e un solo scroll, calcolati in anticipo (niente tentativi):
 - resize-by somma una frazione di U = larghezza_display - outer_l - outer_r + inner,
@@ -19,6 +21,7 @@ from pathlib import Path
 
 CLI = "/opt/homebrew/bin/rift-cli"
 STATE = Path.home() / ".cache/rift/restore.json"
+MAX_RATIO = 0.9  # larghezza di "max" (stessa scala di column_width_ratio)
 
 
 def rift(*args):
@@ -46,6 +49,21 @@ def save_state(state):
     STATE.write_text(json.dumps(state))
 
 
+def realign_edge(ws, win, dx, dw, outer_l, outer_r):
+    """Prima/ultima colonna: dopo un toggle di "max" rimettila a filo del bordo
+    (la centratura di center-selection altrimenti resta)."""
+    cols = [w["layout_position"]["column"] for w in ws["windows"]
+            if w.get("layout_position") and not w["is_floating"]]
+    col = (win.get("layout_position") or {}).get("column")
+    if col is None or not cols:
+        return
+    # scroll-strip si ferma ai bordi della fila: un delta grande = "a filo".
+    if col == min(cols):
+        rift("execute", "layout", "scroll-strip", "--", "-100")
+    elif col == max(cols):
+        rift("execute", "layout", "scroll-strip", "--", "100")
+
+
 def main():
     side = sys.argv[1] if len(sys.argv) > 1 else "left"
     ws, win = focused()
@@ -70,19 +88,45 @@ def main():
             save_state(state)
             rift("execute", "window", "resize-by",
                  f"--amount={(prev - w) / unit}")
+            ws, win = focused()
+            realign_edge(ws, win, dx, dw, outer_l, outer_r)
+        return
+
+    ratio = MAX_RATIO if side == "max" else 0.5
+    target_w = ratio * unit - inner
+
+    if side == "max" and key in state and abs(w - target_w) <= 2:
+        # già ingrandita: torna indietro (toggle)
+        prev = state.pop(key)
+        save_state(state)
+        rift("execute", "window", "resize-by", f"--amount={(prev - w) / unit}")
+        ws, win = focused()
+        realign_edge(ws, win, dx, dw, outer_l, outer_r)
         return
 
     if key not in state:  # ricorda solo la larghezza originale
         state[key] = w
         save_state(state)
 
-    target_w = unit / 2 - inner
     if abs(w - target_w) > 1:
         rift("execute", "window", "resize-by",
-             f"--amount={0.5 - (w + inner) / unit}")
+             f"--amount={ratio - (w + inner) / unit}")
         _, win = focused()
 
-    target_x = dx + outer_l if side == "left" else dx + dw - outer_r - target_w
+    if side == "max":
+        # center-selection centra anche prima/ultima colonna (scroll-strip si ferma ai bordi
+        # della fila). È un toggle: se il primo colpo la "decentra", ripeto.
+        target_x = dx + (dw - target_w) / 2
+        for _ in range(2):
+            if abs(win["frame"]["origin"]["x"] - target_x) <= 1:
+                break
+            rift("execute", "layout", "center-selection")
+            _, win = focused()
+        return
+    elif side == "left":
+        target_x = dx + outer_l
+    else:
+        target_x = dx + dw - outer_r - target_w
     x = win["frame"]["origin"]["x"]
     if abs(x - target_x) > 1:
         rift("execute", "layout", "scroll-strip", "--",

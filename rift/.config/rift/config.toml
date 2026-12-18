@@ -16,7 +16,7 @@
 #   Alt + Ctrl + 1..4        layout: traditional / bsp / master_stack / scrolling
 #   Alt + Enter              apri Rex
 #   Ctrl + Alt + Enter       schermo intero
-#   Ctrl + Alt + F           massimizza rispettando i bordi (gaps)
+#   Ctrl + Alt + F           ingrandisci al 90% centrata (toggle), resta nella fila
 #   Ctrl + Alt + - / =       riduci / aumenta larghezza finestra
 #   Ctrl + Alt + ← / →       metà schermo sinistra / destra
 #   Ctrl + Alt + Backspace   ripristina la larghezza precedente (come Rectangle)
@@ -246,7 +246,8 @@ Hyper = "Ctrl + Meta + Alt + Shift"
 "Alt + F" = "toggle_fullscreen"
 "Ctrl + Alt + Enter" = "toggle_fullscreen"
 "Alt + Shift + F" = "toggle_fullscreen_within_gaps"
-"Ctrl + Alt + F" = "toggle_fullscreen_within_gaps"
+# Ingrandisce al 90% e centra restando nella fila (ripremi per tornare indietro)
+"Ctrl + Alt + F" = { exec = ["/bin/sh", "-c", "/usr/bin/python3 \"$HOME/.config/rift/scripts/half.py\" max"] }
 "Alt + Shift + Space" = { toggle_window_floating = { center = true } }
 "Alt + Ctrl + Space" = "toggle_focus_floating"
 "Alt + Equal" = "resize_window_grow"
