@@ -30,7 +30,6 @@ brew "go"
 brew "node"
 brew "bat"
 brew "yazi"
-brew "acsandmann/tap/rift"
 
 # Casks
 cask "affinity"
