@@ -58,8 +58,11 @@
     "dock": "right",
   },
   "agent": {
+    "threads_sidebar": {
+      "position": "right"
+    },
     "button": true,
-    "dock": "right",
+    "dock": "left",
     "enabled": false,
   },
   "git_panel": {
@@ -124,7 +127,7 @@
       },
     },
   },
-  "theme": "One Dark",
+  "theme": "macOS Classic Dark",
   "icon_theme": "Colored Zed Icons Theme Dark",
 
   // Edit Predictions (AI Completions)
@@ -141,7 +144,7 @@
     "indent_size": 15.0,
     "file_icons": true,
     "hide_gitignore": false,
-    "dock": "left",
+    "dock": "right",
     "entry_spacing": "standard",
   },
   "tabs": {
