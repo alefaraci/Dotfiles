@@ -2,7 +2,6 @@
 
 # Tap
 tap "abue-ammar/tinycast"
-tap "acsandmann/tap"
 
 # Formulae
 brew "eza"
