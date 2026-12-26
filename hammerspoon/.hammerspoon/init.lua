@@ -91,3 +91,20 @@ hs.hotkey.bind(hyper, "n", function() openApp("/System/Applications/Notes.app") 
 hs.hotkey.bind(hyper, "a", function() openApp("/System/Applications/Preview.app") end)
 hs.hotkey.bind(hyper, "w", function() openApp("/System/Applications/Messages.app") end)
 hs.hotkey.bind(hyper, "p", function() openApp("/System/Applications/Reminders.app") end)
+
+-- Ctrl + rotella = pinch to zoom
+-- (variabile globale: se fosse local, il garbage collector potrebbe fermarlo)
+ctrlZoom = hs.eventtap.new({ hs.eventtap.event.types.scrollWheel }, function(e)
+    if not e:getFlags():containExactly({ 'ctrl' }) then return false end
+
+    local dy = e:getProperty(hs.eventtap.event.properties.scrollWheelEventPointDeltaAxis1)
+    if dy == 0 then return true end
+
+    -- 0.005 = sensibilità; negativa per invertire la direzione
+    local zoom = math.max(-0.2, math.min(0.2, dy * 0.005))
+    return true, {
+        hs.eventtap.event.newGesture('beginMagnify', 0),
+        hs.eventtap.event.newGesture('endMagnify', zoom),
+    }
+end)
+ctrlZoom:start()
