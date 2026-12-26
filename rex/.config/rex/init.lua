@@ -1,5 +1,10 @@
 -- Rex config, migrated from Ghostty and iTerm2.
 
+-- cmd+k clears the terminal, as in Terminal.app, iTerm2 and Ghostty.
+rex.bind("cmd+k", "com.superlogical.terminal.clear")
+-- The session picker moves from cmd+k to shift+cmd+k.
+rex.bind("shift+cmd+k", "session.switch")
+
 -- ---------------------------------------------------------------------------
 -- Zed-like Cmd shortcuts inside Neovim
 --

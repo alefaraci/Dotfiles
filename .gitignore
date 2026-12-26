@@ -4,3 +4,7 @@
 
 zed/.config/zed/prompts
 zed/.config/zed/conversations
+
+# OpenLogi: track only config.toml, not sockets, locks and backups
+openlogi/.config/openlogi/*
+!openlogi/.config/openlogi/config.toml
