@@ -1,8 +1,5 @@
 # Common to iMac and MacBook
 
-# Tap
-tap "abue-ammar/tinycast"
-
 # Formulae
 brew "eza"
 brew "fastfetch"
@@ -52,12 +49,13 @@ cask "zed"
 cask "syncthing-app"
 cask "tailscale-app"
 cask "markdown-preview"
-cask "abue-ammar/tinycast/tinycast"
+cask "tinycast"
 cask "monitorcontrol"
 cask "openlogi"
-cask "jurplel/tap/instant-space-switcher"
+cask "jurplel/tap/instant-space-switcher", trusted: true
 cask "zen"
 cask "iina"
+cask "hiddenbar"
 
 # Fonts
 cask "font-jetbrains-mono-nerd-font"
@@ -81,6 +79,7 @@ mas "WhatsApp", id: 310633997
 mas "Userscripts", id: 1463298887
 mas "SponsorBlock for Safari", id: 1573461917
 mas "Unwatched for YouTube", id: 6477287463
+mas "Strimr", id: 6757491271
 
 # Get hostname
 hostname = `hostname -s`.strip
